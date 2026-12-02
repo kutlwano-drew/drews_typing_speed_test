@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Drew's Typing Speed Test
+Comment=Typing speed test
+Exec=drews_typing_speed_test
+Icon=drews_typing_speed_test
+Terminal=false
+Type=Application
+Categories=Utility;
+StartupWMClass=drews_typing_speed_test

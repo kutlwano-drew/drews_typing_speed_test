@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Drew's Typing Speed Test
+Comment=Typing speed test
+Exec=drews-typing-speed-test
+Icon=${SNAP}/meta/gui/drews-typing-speed-test.png
+Terminal=false
+Type=Application
+Categories=Utility;Education;

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+
+  <Package
+    Name="Drew's Typing Speed Test"
+    Manufacturer="Drew"
+    Version="$(var.AppVersion)"
+    UpgradeCode="9E3F1C7A-7E4D-4B7B-9C91-6E8E8D0F3A42"
+    Scope="perMachine">
+
+    <SummaryInformation
+      Description="Drew's Typing Speed Test"
+      Manufacturer="Drew" />
+
+    <StandardDirectory Id="ProgramFiles64Folder">
+
+      <Directory
+        Id="INSTALLFOLDER"
+        Name="Drew's Typing Speed Test">
+
+        <Files
+          Include="$(var.BuildDir)\**" />
+
+      </Directory>
+
+    </StandardDirectory>
+
+  </Package>
+
+</Wix>

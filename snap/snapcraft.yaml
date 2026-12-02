@@ -1,0 +1,49 @@
+name: drews-typing-speed-test
+base: core22
+
+version: "1.0.0"
+
+summary: Drew's Typing Speed Test
+
+description: |
+  A desktop typing speed test application built with Flutter.
+
+grade: stable
+confinement: strict
+
+architectures:
+  - build-on: amd64
+    build-for: amd64
+
+apps:
+  drews-typing-speed-test:
+    command: drews_typing_speed_test
+    extensions:
+      - gnome
+
+    plugs:
+      - network
+      - audio-playback
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - home
+      - opengl
+
+parts:
+  drews-typing-speed-test:
+    plugin: dump
+
+    # IMPORTANT:
+    # Flutter is built by GitHub Actions before Snapcraft runs.
+    # Snapcraft packages the existing Flutter bundle instead of
+    # trying to rebuild Flutter inside LXD.
+    source: build/linux/x64/release/bundle
+
+    source-type: local
+
+    stage-packages:
+      - libgtk-3-0
+      - libblkid1
+      - liblzma5
