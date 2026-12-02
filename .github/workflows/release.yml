@@ -56,9 +56,6 @@ jobs:
           Write-Host "Windows bundle:"
           Get-ChildItem -Recurse $buildDir | Select-Object FullName, Length
 
-      # ----------------------------------------------------------
-      # Portable ZIP
-      # ----------------------------------------------------------
       - name: Build portable ZIP
         shell: pwsh
         run: |
@@ -78,9 +75,6 @@ jobs:
           Write-Host "Created:"
           Write-Host "  $zip"
 
-      # ----------------------------------------------------------
-      # Inno Setup EXE Installer
-      # ----------------------------------------------------------
       - name: Install Inno Setup
         shell: pwsh
         run: |
@@ -91,7 +85,6 @@ jobs:
         run: |
           $buildDir = (Resolve-Path "build/windows/x64/runner/Release").Path
           $distDir = (Resolve-Path "dist/windows").Path
-
           $iss = (Resolve-Path "packaging/windows/drews_typing_speed_test.iss").Path
 
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" `
@@ -106,9 +99,6 @@ jobs:
             exit $LASTEXITCODE
           }
 
-      # ----------------------------------------------------------
-      # WiX MSI Installer
-      # ----------------------------------------------------------
       - name: Install WiX
         shell: pwsh
         run: |
@@ -199,9 +189,6 @@ jobs:
             file \
             desktop-file-utils
 
-      # ----------------------------------------------------------
-      # THIS FIXES THE fpm ERROR
-      # ----------------------------------------------------------
       - name: Install fpm
         run: |
           sudo gem install --no-document fpm
@@ -213,9 +200,6 @@ jobs:
       - name: Enable Linux
         run: flutter config --enable-linux
 
-      # ----------------------------------------------------------
-      # Build Flutter ONCE
-      # ----------------------------------------------------------
       - name: Build Linux
         run: flutter build linux --release
 
@@ -232,17 +216,11 @@ jobs:
           echo "Linux Flutter bundle:"
           find "$BUILD_DIR" -maxdepth 2 -type f -printf '%p\n' | sort
 
-      # ----------------------------------------------------------
-      # TAR.GZ / DEB / RPM / AppImage
-      # ----------------------------------------------------------
       - name: Package Linux
         run: |
           chmod +x scripts/package_linux.sh
           ./scripts/package_linux.sh
 
-      # ----------------------------------------------------------
-      # Snapcraft
-      # ----------------------------------------------------------
       - name: Set up LXD
         uses: canonical/setup-lxd@v0.1.1
         with:
@@ -284,9 +262,6 @@ jobs:
           cp "$SNAP_FILE" \
             "dist/linux/${APP_NAME}-${APP_VERSION}-linux-amd64.snap"
 
-      # ----------------------------------------------------------
-      # Verify everything
-      # ----------------------------------------------------------
       - name: Verify Linux artifacts
         run: |
           echo ""
@@ -310,7 +285,7 @@ jobs:
   # ============================================================
   build-macos-arm64:
     name: Build macOS ARM64
-    runs-on: macos-14
+    runs-on: macos-15
 
     steps:
       - name: Checkout
@@ -387,7 +362,7 @@ jobs:
   # ============================================================
   build-macos-intel:
     name: Build macOS Intel
-    runs-on: macos-13
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout
