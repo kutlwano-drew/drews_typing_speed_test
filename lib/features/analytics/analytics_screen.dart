@@ -108,50 +108,69 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   },
                 ),
               ),
+
+              // Statistics cards
               LayoutBuilder(
                 builder: (context, constraints) {
-                  final columns = constraints.maxWidth > 900 ? 4 : 2;
+                  final width = MediaQuery.sizeOf(context).width;
 
-                  return GridView.count(
+                  final columns = width >= 1100
+                      ? 4
+                      : width >= 700
+                      ? 2
+                      : 1;
+
+                  final cardHeight = width < 500 ? 142.0 : 150.0;
+
+                  final cards = [
+                    StatCard(
+                      label: 'Average speed',
+                      value: avg.toStringAsFixed(1),
+                      caption: 'WPM in selected period',
+                      icon: Icons.speed_rounded,
+                    ),
+                    StatCard(
+                      label: 'Best performance',
+                      value: best.toStringAsFixed(0),
+                      caption: 'Personal best WPM',
+                      icon: Icons.emoji_events_rounded,
+                      tint: AppTheme.warning,
+                    ),
+                    StatCard(
+                      label: 'Average accuracy',
+                      value: '${accuracy.toStringAsFixed(1)}%',
+                      caption: 'Character accuracy',
+                      icon: Icons.gps_fixed_rounded,
+                      tint: AppTheme.cyan,
+                    ),
+                    StatCard(
+                      label: 'Words typed',
+                      value: '$words',
+                      caption: 'Across ${items.length} tests',
+                      icon: Icons.text_fields_rounded,
+                      tint: AppTheme.success,
+                    ),
+                  ];
+
+                  return GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    crossAxisCount: columns,
-                    crossAxisSpacing: 13,
-                    mainAxisSpacing: 13,
-                    childAspectRatio: 1.7,
-                    children: [
-                      StatCard(
-                        label: 'Average speed',
-                        value: avg.toStringAsFixed(1),
-                        caption: 'WPM in selected period',
-                        icon: Icons.speed_rounded,
-                      ),
-                      StatCard(
-                        label: 'Best performance',
-                        value: best.toStringAsFixed(0),
-                        caption: 'Personal best WPM',
-                        icon: Icons.emoji_events_rounded,
-                        tint: AppTheme.warning,
-                      ),
-                      StatCard(
-                        label: 'Average accuracy',
-                        value: '${accuracy.toStringAsFixed(1)}%',
-                        caption: 'Character accuracy',
-                        icon: Icons.gps_fixed_rounded,
-                        tint: AppTheme.cyan,
-                      ),
-                      StatCard(
-                        label: 'Words typed',
-                        value: '$words',
-                        caption: 'Across ${items.length} tests',
-                        icon: Icons.text_fields_rounded,
-                        tint: AppTheme.success,
-                      ),
-                    ],
+                    itemCount: cards.length,
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: columns,
+                      crossAxisSpacing: 13,
+                      mainAxisSpacing: 13,
+                      mainAxisExtent: cardHeight,
+                    ),
+                    itemBuilder: (context, index) {
+                      return cards[index];
+                    },
                   );
                 },
               ),
+
               const SizedBox(height: 15),
+
               SectionCard(
                 title: 'Speed over time',
                 subtitle: 'Recent saved sessions · WPM',
@@ -166,7 +185,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       : _AnalyticsChart(values: trend),
                 ),
               ),
+
               const SizedBox(height: 15),
+
               SectionCard(
                 title: 'Keyboard error heatmap',
                 subtitle:
@@ -176,7 +197,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   layout: appStore.keyboardLayout,
                 ),
               ),
+
               const SizedBox(height: 15),
+
               LayoutBuilder(
                 builder: (context, constraints) {
                   final left = SectionCard(
@@ -289,7 +312,9 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                   );
                 },
               ),
+
               const SizedBox(height: 15),
+
               SectionCard(
                 title: 'Personal records',
                 child: Wrap(
@@ -574,15 +599,17 @@ class _KeyHeatmap extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(Icons.circle, size: 7, color: AppTheme.surfaceHover),
-            SizedBox(width: 5),
-            Text('No errors recorded'.tr(),
-              style: TextStyle(color: AppTheme.muted, fontSize: 9),
+            const SizedBox(width: 5),
+            Text(
+              'No errors recorded'.tr(),
+              style: const TextStyle(color: AppTheme.muted, fontSize: 9),
             ),
-            SizedBox(width: 18),
+            const SizedBox(width: 18),
             Icon(Icons.circle, size: 7, color: AppTheme.danger),
-            SizedBox(width: 5),
-            Text('More errors'.tr(),
-              style: TextStyle(color: AppTheme.muted, fontSize: 9),
+            const SizedBox(width: 5),
+            Text(
+              'More errors'.tr(),
+              style: const TextStyle(color: AppTheme.muted, fontSize: 9),
             ),
           ],
         ),

@@ -1,15 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:window_manager/window_manager.dart';
-
+import 'package:easy_localization/easy_localization.dart';
 import 'app/app.dart';
 import 'core/localization/app_localizations.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
   await EasyLocalization.ensureInitialized();
+
+  // Configure the native desktop window before Flutter starts rendering.
   await windowManager.ensureInitialized();
+
+  const windowOptions = WindowOptions(
+    size: Size(1280, 720),
+    minimumSize: Size(900, 600),
+    center: true,
+    fullScreen: false,
+    title: "Drew's Typing Speed Test",
+  );
+
+  await windowManager.waitUntilReadyToShow(windowOptions, () async {
+    await windowManager.setResizable(true);
+    await windowManager.show();
+    await windowManager.focus();
+  });
 
   runApp(
     EasyLocalization(
@@ -23,9 +37,4 @@ Future<void> main() async {
       child: const DrewsTypingApp(),
     ),
   );
-
-  WidgetsBinding.instance.addPostFrameCallback((_) async {
-    await Future<void>.delayed(const Duration(milliseconds: 300));
-    await windowManager.setFullScreen(true);
-  });
 }
