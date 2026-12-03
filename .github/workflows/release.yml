@@ -263,9 +263,9 @@ jobs:
           ls -lah dist/linux
 
           test -f "dist/linux/${APP_NAME}-${APP_VERSION}-linux-x64.tar.gz"
-          test -f "dist/linux/${APP_NAME}-${APP_VERSION}-linux-amd64.deb"
+          test -f "dist/linux/${APP_NAME}_${APP_VERSION}_amd64.deb"
           test -f "dist/linux/${APP_NAME}-${APP_VERSION}-1.x86_64.rpm"
-          test -f "dist/linux/${APP_NAME}-${APP_VERSION}-linux-amd64.AppImage"
+          test -f "dist/linux/${APP_NAME}-${APP_VERSION}-x86_64.AppImage"
           test -f "dist/linux/${APP_NAME}-${APP_VERSION}-linux-amd64.snap"
 
       - name: Upload Linux artifacts
