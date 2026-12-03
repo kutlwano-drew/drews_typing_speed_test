@@ -37,7 +37,7 @@ parts:
     # IMPORTANT:
     # Flutter is built by GitHub Actions before Snapcraft runs.
     # Snapcraft packages the existing Flutter bundle instead of
-    # trying to rebuild Flutter inside LXD.
+    # trying to rebuild Flutter inside LXD
     source: build/linux/x64/release/bundle
 
     source-type: local
