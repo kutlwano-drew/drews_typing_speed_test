@@ -1,4 +1,5 @@
 name: drews-typing-speed-test
+
 base: core22
 
 version: "1.0.0"
@@ -18,8 +19,6 @@ architectures:
 apps:
   drews-typing-speed-test:
     command: drews_typing_speed_test
-    extensions:
-      - gnome
 
     plugs:
       - network
