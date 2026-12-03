@@ -128,12 +128,20 @@ echo "=========================================="
 echo "4. Building AppImage"
 echo "=========================================="
 
-APPIMAGETOOL="appimagetool"
+# appimagetool is downloaded into the repository root.
+# Use an explicit path because Linux does not normally
+# search the current directory when executing commands.
+APPIMAGETOOL="$PWD/appimagetool"
 
 if [ ! -f "$APPIMAGETOOL" ]; then
   wget -q \
     "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" \
     -O "$APPIMAGETOOL"
+fi
+
+if [ ! -s "$APPIMAGETOOL" ]; then
+  echo "ERROR: Failed to download appimagetool."
+  exit 1
 fi
 
 chmod +x "$APPIMAGETOOL"

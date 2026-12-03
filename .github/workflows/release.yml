@@ -313,12 +313,12 @@ jobs:
 
       - name: Create macOS ZIP
         run: |
-          mkdir -p dist/macos
+          mkdir -p "$GITHUB_WORKSPACE/dist/macos"
 
           cd build/macos/Build/Products/Release
 
           zip -r \
-            "../../../../../../dist/macos/${APP_NAME}-${APP_VERSION}-macos-arm64.zip" \
+            "$GITHUB_WORKSPACE/dist/macos/${APP_NAME}-${APP_VERSION}-macos-arm64.zip" \
             "${APP_NAME}.app"
 
       - name: Create macOS DMG
@@ -387,12 +387,12 @@ jobs:
 
       - name: Create macOS ZIP
         run: |
-          mkdir -p dist/macos
+          mkdir -p "$GITHUB_WORKSPACE/dist/macos"
 
           cd build/macos/Build/Products/Release
 
           zip -r \
-            "../../../../../../dist/macos/${APP_NAME}-${APP_VERSION}-macos-x64.zip" \
+            "$GITHUB_WORKSPACE/dist/macos/${APP_NAME}-${APP_VERSION}-macos-x64.zip" \
             "${APP_NAME}.app"
 
       - name: Create macOS DMG
