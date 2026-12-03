@@ -33,9 +33,6 @@ jobs:
       - name: Get Flutter packages
         run: flutter pub get
 
-      - name: Enable Windows
-        run: flutter config --enable-windows
-
       - name: Build Windows
         run: |
           flutter build windows --release `
@@ -197,9 +194,6 @@ jobs:
       - name: Get Flutter packages
         run: flutter pub get
 
-      - name: Enable Linux
-        run: flutter config --enable-linux
-
       - name: Build Linux
         run: flutter build linux --release
 
@@ -300,9 +294,6 @@ jobs:
       - name: Get Flutter packages
         run: flutter pub get
 
-      - name: Enable macOS
-        run: flutter config --enable-macos
-
       - name: Build macOS
         run: |
           flutter build macos --release \
@@ -376,9 +367,6 @@ jobs:
 
       - name: Get Flutter packages
         run: flutter pub get
-
-      - name: Enable macOS
-        run: flutter config --enable-macos
 
       - name: Build macOS
         run: |
