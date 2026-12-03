@@ -19,7 +19,8 @@
         "google_fonts",
         "intl",
         "shared_preferences",
-        "uuid"
+        "uuid",
+        "window_manager"
       ],
       "devDependencies": [
         "flutter_launcher_icons",
@@ -63,6 +64,15 @@
         "stream_channel",
         "test_api",
         "vector_math"
+      ]
+    },
+    {
+      "name": "window_manager",
+      "version": "0.5.2",
+      "dependencies": [
+        "flutter",
+        "path",
+        "screen_retriever"
       ]
     },
     {
@@ -331,6 +341,17 @@
       ]
     },
     {
+      "name": "screen_retriever",
+      "version": "0.2.2",
+      "dependencies": [
+        "flutter",
+        "screen_retriever_linux",
+        "screen_retriever_macos",
+        "screen_retriever_platform_interface",
+        "screen_retriever_windows"
+      ]
+    },
+    {
       "name": "jovial_svg",
       "version": "1.1.29",
       "dependencies": [
@@ -591,6 +612,39 @@
       "dependencies": [
         "source_span",
         "string_scanner"
+      ]
+    },
+    {
+      "name": "screen_retriever_windows",
+      "version": "0.2.2",
+      "dependencies": [
+        "flutter",
+        "screen_retriever_platform_interface"
+      ]
+    },
+    {
+      "name": "screen_retriever_platform_interface",
+      "version": "0.2.2",
+      "dependencies": [
+        "flutter",
+        "json_annotation",
+        "plugin_platform_interface"
+      ]
+    },
+    {
+      "name": "screen_retriever_macos",
+      "version": "0.2.2",
+      "dependencies": [
+        "flutter",
+        "screen_retriever_platform_interface"
+      ]
+    },
+    {
+      "name": "screen_retriever_linux",
+      "version": "0.2.2",
+      "dependencies": [
+        "flutter",
+        "screen_retriever_platform_interface"
       ]
     },
     {
