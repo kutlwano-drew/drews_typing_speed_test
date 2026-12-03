@@ -9,19 +9,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await EasyLocalization.ensureInitialized();
-
   await windowManager.ensureInitialized();
-
-  const windowOptions = WindowOptions(
-    fullScreen: true,
-    center: true,
-    title: "Drew's Typing Speed Test",
-  );
-
-  windowManager.waitUntilReadyToShow(windowOptions, () async {
-    await windowManager.show();
-    await windowManager.focus();
-  });
 
   runApp(
     EasyLocalization(
@@ -35,4 +23,9 @@ Future<void> main() async {
       child: const DrewsTypingApp(),
     ),
   );
+
+  WidgetsBinding.instance.addPostFrameCallback((_) async {
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await windowManager.setFullScreen(true);
+  });
 }
