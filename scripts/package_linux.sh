@@ -76,6 +76,46 @@ echo "=========================================="
 echo "2. Building DEB"
 echo "=========================================="
 
+DEB_ROOT="build/packaging/deb"
+
+rm -rf "$DEB_ROOT"
+
+mkdir -p \
+  "$DEB_ROOT/usr/lib/$APP_NAME" \
+  "$DEB_ROOT/usr/share/applications" \
+  "$DEB_ROOT/usr/share/icons/hicolor/256x256/apps"
+
+# Copy the complete Flutter bundle.
+cp -a "$BUILD_DIR"/. "$DEB_ROOT/usr/lib/$APP_NAME/"
+
+# Create the desktop launcher.
+cat > "$DEB_ROOT/usr/share/applications/$APP_NAME.desktop" <<EOF
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=$DISPLAY_NAME
+Comment=A desktop typing speed test application built with Flutter.
+Exec=/usr/lib/$APP_NAME/$APP_NAME
+Icon=$APP_NAME
+Terminal=false
+Categories=Utility;Education;
+StartupWMClass=$APP_NAME
+EOF
+
+chmod 644 "$DEB_ROOT/usr/share/applications/$APP_NAME.desktop"
+
+# Install the application icon.
+if [ -f "assets/logolinux.png" ]; then
+  cp "assets/logolinux.png" \
+    "$DEB_ROOT/usr/share/icons/hicolor/256x256/apps/$APP_NAME.png"
+elif [ -f "assets/logo.png" ]; then
+  cp "assets/logo.png" \
+    "$DEB_ROOT/usr/share/icons/hicolor/256x256/apps/$APP_NAME.png"
+else
+  echo "WARNING: No Linux application icon found."
+fi
+
+# Build the DEB from the prepared filesystem tree.
 fpm \
   -s dir \
   -t deb \
@@ -84,11 +124,8 @@ fpm \
   -v "$VERSION" \
   --architecture amd64 \
   --description "Drew's Typing Speed Test desktop application built with Flutter." \
-  -d "libgtk-3-0" \
-  -d "libblkid1" \
-  -d "liblzma5" \
-  --prefix "/usr/lib/$APP_NAME" \
-  -C "$BUILD_DIR" .
+  -C "$DEB_ROOT" \
+  .
 
 echo "Created:"
 echo "  $DIST_DIR/${APP_NAME}_${VERSION}_amd64.deb"
@@ -128,9 +165,6 @@ echo "=========================================="
 echo "4. Building AppImage"
 echo "=========================================="
 
-# appimagetool is downloaded into the repository root.
-# Use an explicit path because Linux does not normally
-# search the current directory when executing commands.
 APPIMAGETOOL="$PWD/appimagetool"
 
 if [ ! -f "$APPIMAGETOOL" ]; then
@@ -152,12 +186,7 @@ rm -rf "$APP_DIR"
 
 mkdir -p "$APP_DIR/usr/bin"
 
-# Copy the entire Flutter bundle.
 cp -a "$BUILD_DIR"/. "$APP_DIR/usr/bin/"
-
-# ---------------------------------------------------------
-# Desktop entry
-# ---------------------------------------------------------
 
 cat > "$APP_DIR/$APP_NAME.desktop" <<EOF
 [Desktop Entry]
@@ -172,10 +201,6 @@ EOF
 
 chmod 644 "$APP_DIR/$APP_NAME.desktop"
 
-# ---------------------------------------------------------
-# Application icon
-# ---------------------------------------------------------
-
 if [ -f "assets/logolinux.png" ]; then
   cp "assets/logolinux.png" "$APP_DIR/$APP_NAME.png"
 elif [ -f "assets/logo.png" ]; then
@@ -187,14 +212,10 @@ fi
 
 chmod 644 "$APP_DIR/$APP_NAME.png"
 
-# ---------------------------------------------------------
-# AppRun
-# ---------------------------------------------------------
-
 cat > "$APP_DIR/AppRun" <<EOF
 #!/bin/sh
 
-HERE="\$(dirname "\$(readlink -f "\$0")")
+HERE="\$(dirname "\$(readlink -f "\$0")")"
 
 export PATH="\$HERE/usr/bin:\$PATH"
 
@@ -208,10 +229,6 @@ exec "\$HERE/usr/bin/$APP_NAME" "\$@"
 EOF
 
 chmod 755 "$APP_DIR/AppRun"
-
-# ---------------------------------------------------------
-# Build AppImage
-# ---------------------------------------------------------
 
 ARCH=x86_64 \
   "$APPIMAGETOOL" \
