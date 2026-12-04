@@ -9,12 +9,15 @@ grade: stable
 confinement: strict
 
 architectures:
-  - build-on: amd64
-    build-for: amd64
+  - build-on: [amd64]
+    build-for: [amd64]
 
 apps:
   drews-typing-speed-test:
     command: drews_typing_speed_test
+    extensions: [gnome]
+    environment:
+      GDK_BACKEND: x11
     plugs:
       - network
       - audio-playback
@@ -28,15 +31,8 @@ apps:
 parts:
   drews-typing-speed-test:
     plugin: dump
-
-    # IMPORTANT:
-    # Flutter is built by GitHub Actions before Snapcraft runs.
-    # Snapcraft packages the existing Flutter bundle instead of
-    # trying to rebuild Flutter inside LXD
     source: build/linux/x64/release/bundle
-
     source-type: local
-
     stage-packages:
       - libgtk-3-0
       - libblkid1
