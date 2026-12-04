@@ -15,7 +15,6 @@ architectures:
 apps:
   drews-typing-speed-test:
     command: drews_typing_speed_test
-    extensions: [gnome]
     environment:
       GDK_BACKEND: x11
     plugs:
