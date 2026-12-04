@@ -1,11 +1,7 @@
 name: drews-typing-speed-test
-
 base: core22
-
 version: "1.0.0"
-
 summary: Drew's Typing Speed Test
-
 description: |
   A desktop typing speed test application built with Flutter.
 
@@ -19,7 +15,6 @@ architectures:
 apps:
   drews-typing-speed-test:
     command: drews_typing_speed_test
-
     plugs:
       - network
       - audio-playback
