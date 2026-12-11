@@ -7,6 +7,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:go_router/go_router.dart';
 import '../core/services/app_store.dart';
 import 'theme/app_theme.dart';
@@ -357,10 +358,13 @@ class _DrewsDesktopMenuBarState extends State<DrewsDesktopMenuBar> {
         context: context,
         builder: (ctx) => Dialog(
           backgroundColor: const Color(0xFF15151D),
-          insetPadding: const EdgeInsets.all(36),
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.sizeOf(ctx).width * .10,
+            vertical: MediaQuery.sizeOf(ctx).height * .10,
+          ),
           child: SizedBox(
-            width: 760,
-            height: 620,
+            width: MediaQuery.sizeOf(ctx).width * .80,
+            height: MediaQuery.sizeOf(ctx).height * .80,
             child: Column(
               children: [
                 Padding(
@@ -386,16 +390,40 @@ class _DrewsDesktopMenuBarState extends State<DrewsDesktopMenuBar> {
                 ),
                 const Divider(height: 1, color: Colors.white24),
                 Expanded(
-                  child: SingleChildScrollView(
+                  child: Markdown(
+                    data: content,
+                    selectable: true,
                     padding: const EdgeInsets.all(24),
-                    child: SelectableText(
-                      content,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1.65,
-                        fontSize: 13,
-                      ),
-                    ),
+                    styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(ctx))
+                        .copyWith(
+                          p: const TextStyle(
+                            color: Colors.white70,
+                            height: 1.65,
+                            fontSize: 13,
+                          ),
+                          h1: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 24,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          h2: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          h3: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                          ),
+                          code: const TextStyle(
+                            color: Color(0xFFFFB86B),
+                            backgroundColor: Color(0xFF242430),
+                          ),
+                          blockquote: const TextStyle(color: Colors.white70),
+                          listBullet: const TextStyle(color: Color(0xFF9B8BFF)),
+                          a: const TextStyle(color: Color(0xFF9B8BFF)),
+                        ),
                   ),
                 ),
               ],
@@ -619,9 +647,13 @@ class _DrewsDesktopMenuBarState extends State<DrewsDesktopMenuBar> {
         barrierColor: Colors.black.withOpacity(.6),
         builder: (ctx) => Dialog(
           backgroundColor: const Color(0xFF15151D),
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: MediaQuery.sizeOf(ctx).width * .10,
+            vertical: MediaQuery.sizeOf(ctx).height * .10,
+          ),
           child: SizedBox(
-            width: 720,
-            height: 580,
+            width: MediaQuery.sizeOf(ctx).width * .80,
+            height: MediaQuery.sizeOf(ctx).height * .80,
             child: Column(
               children: [
                 Padding(
@@ -645,12 +677,7 @@ class _DrewsDesktopMenuBarState extends State<DrewsDesktopMenuBar> {
                   ),
                 ),
                 const Divider(color: Colors.white24, height: 1),
-                Expanded(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.all(22),
-                    child: _markdownBody(text),
-                  ),
-                ),
+                Expanded(child: _markdownBody(text)),
               ],
             ),
           ),
@@ -898,77 +925,40 @@ class _DrewsDesktopMenuBarState extends State<DrewsDesktopMenuBar> {
   }
 
   Widget _markdownBody(String source, {bool compact = false}) {
-    final widgets = <Widget>[];
-    for (final rawLine in source.split('\n')) {
-      final line = rawLine.trimRight();
-      if (line.trim().isEmpty) {
-        widgets.add(SizedBox(height: compact ? 5 : 9));
-        continue;
-      }
-      final heading = RegExp(r'^(#{1,3})\s+(.*)$').firstMatch(line.trim());
-      if (heading != null) {
-        final level = heading.group(1)!.length;
-        widgets.add(
-          Padding(
-            padding: EdgeInsets.only(top: level == 1 ? 8 : 5, bottom: 5),
-            child: Text(
-              heading.group(2)!,
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: compact
-                    ? (level == 1 ? 15 : 13)
-                    : (level == 1
-                          ? 22
-                          : level == 2
-                          ? 18
-                          : 15),
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ),
-        );
-        continue;
-      }
-      final bullet = RegExp(r'^[*-]\s+(.*)$').firstMatch(line.trim());
-      if (bullet != null) {
-        widgets.add(
-          Padding(
-            padding: const EdgeInsets.only(left: 5, bottom: 5),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('•  '.tr(), style: TextStyle(color: Color(0xFF9B8BFF))),
-                Expanded(
-                  child: SelectableText(
-                    bullet.group(1)!,
-                    style: TextStyle(
-                      color: Colors.white70,
-                      height: 1.5,
-                      fontSize: compact ? 11 : 13,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-        continue;
-      }
-      final paragraph = line.replaceAll('**', '').replaceAll('`', '');
-      widgets.add(
-        SelectableText(
-          paragraph,
-          style: TextStyle(
-            color: Colors.white70,
-            height: 1.55,
-            fontSize: compact ? 11 : 13,
-          ),
+    final base = MarkdownStyleSheet.fromTheme(Theme.of(context));
+    return Markdown(
+      data: source,
+      selectable: true,
+      shrinkWrap: compact,
+      padding: compact ? EdgeInsets.zero : const EdgeInsets.all(22),
+      styleSheet: base.copyWith(
+        p: TextStyle(
+          color: Colors.white70,
+          height: 1.55,
+          fontSize: compact ? 11 : 13,
         ),
-      );
-    }
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: widgets,
+        h1: TextStyle(
+          color: Colors.white,
+          fontSize: compact ? 15 : 22,
+          fontWeight: FontWeight.w800,
+        ),
+        h2: TextStyle(
+          color: Colors.white,
+          fontSize: compact ? 13 : 18,
+          fontWeight: FontWeight.w800,
+        ),
+        h3: TextStyle(
+          color: Colors.white,
+          fontSize: compact ? 12 : 15,
+          fontWeight: FontWeight.w800,
+        ),
+        listBullet: const TextStyle(color: Color(0xFF9B8BFF)),
+        a: const TextStyle(color: Color(0xFF9B8BFF)),
+        code: const TextStyle(
+          color: Color(0xFFFFB86B),
+          backgroundColor: Color(0xFF242430),
+        ),
+      ),
     );
   }
 

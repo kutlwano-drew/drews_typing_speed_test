@@ -43,7 +43,28 @@ class ChallengesScreen extends StatelessWidget {
         const SizedBox(height:12),ProgressLine(value:completed/9,color:AppTheme.cyan,height:9),
       ])),
       const SizedBox(height:18),
-      LayoutBuilder(builder:(context,c){final columns=c.maxWidth>1050?3:c.maxWidth>680?2:1;return GridView.builder(shrinkWrap:true,physics:const NeverScrollableScrollPhysics(),gridDelegate:SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount:columns,crossAxisSpacing:14,mainAxisSpacing:14,childAspectRatio:columns==1?3.4:1.65),itemCount:challenges.length,itemBuilder:(context,i)=>_ChallengeCard(challenge:challenges[i]));}),
+      LayoutBuilder(
+        builder: (context, constraints) {
+          final columns = constraints.maxWidth > 1050
+              ? 3
+              : constraints.maxWidth > 680
+                  ? 2
+                  : 1;
+          return GridView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: columns,
+              crossAxisSpacing: 14,
+              mainAxisSpacing: 14,
+              mainAxisExtent: columns == 1 ? 190 : 224,
+            ),
+            itemCount: challenges.length,
+            itemBuilder: (context, i) =>
+                _ChallengeCard(challenge: challenges[i]),
+          );
+        },
+      ),
       const SizedBox(height:16),
       SectionCard(title:'Keep your momentum',child:Row(children:[const Icon(Icons.auto_awesome_rounded,color:AppTheme.accent,size:24),const SizedBox(width:13),Expanded(child:Text('Challenges update automatically whenever a test is saved. Try a focused practice lesson if you want to work toward a specific milestone.'.tr(),style:TextStyle(color:AppTheme.muted,fontSize:12,height:1.5))),TextButton(onPressed:()=>context.go('/practice'),child:Text('Practice'.tr()))])),
     ]));
@@ -53,9 +74,103 @@ class ChallengesScreen extends StatelessWidget {
 class _ChallengeCard extends StatelessWidget {
   final _Challenge challenge;
   const _ChallengeCard({required this.challenge});
-  @override Widget build(BuildContext context) => Card(child:Padding(padding:const EdgeInsets.all(18),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
-    Row(children:[Container(width:39,height:39,decoration:BoxDecoration(color:(challenge.complete?AppTheme.success:AppTheme.accent).withOpacity(.13),borderRadius:BorderRadius.circular(12)),child:Icon(challenge.icon,color:challenge.complete?AppTheme.success:AppTheme.accent,size:20)),const Spacer(),if(challenge.complete)const Pill('UNLOCKED',color:AppTheme.success)else Pill('${(challenge.progress*100).round()}%')]),
-    const Spacer(),Text(challenge.title,style:const TextStyle(fontWeight:FontWeight.w800,fontSize:14)),const SizedBox(height:4),Text(challenge.description,style:const TextStyle(color:AppTheme.muted,fontSize:11,height:1.4),maxLines:2),const SizedBox(height:12),
-    Row(children:[Expanded(child:ProgressLine(value:challenge.progress,color:challenge.complete?AppTheme.success:AppTheme.accent,height:5)),const SizedBox(width:10),Text(challenge.reward,style:const TextStyle(color:AppTheme.muted,fontSize:8,fontWeight:FontWeight.w800,letterSpacing:.6))]),
-  ])));
+  @override
+  Widget build(BuildContext context) => Card(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: (challenge.complete
+                              ? AppTheme.success
+                              : AppTheme.accent)
+                          .withOpacity(.13),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Icon(
+                      challenge.icon,
+                      color: challenge.complete
+                          ? AppTheme.success
+                          : AppTheme.accent,
+                      size: 19,
+                    ),
+                  ),
+                  const Spacer(),
+                  if (challenge.complete)
+                    const Pill('UNLOCKED', color: AppTheme.success)
+                  else
+                    Pill('${(challenge.progress * 100).round()}%'),
+                ],
+              ),
+              Expanded(
+                child: Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          challenge.title,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 5),
+                        Text(
+                          challenge.description,
+                          textAlign: TextAlign.center,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: AppTheme.muted,
+                            fontSize: 11,
+                            height: 1.4,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: ProgressLine(
+                      value: challenge.progress,
+                      color: challenge.complete
+                          ? AppTheme.success
+                          : AppTheme.accent,
+                      height: 5,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Flexible(
+                    child: Text(
+                      challenge.reward,
+                      textAlign: TextAlign.end,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        color: AppTheme.muted,
+                        fontSize: 8,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: .6,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
 }

@@ -9,6 +9,7 @@
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/AssetManifest.bin
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/NativeAssetsManifest.json
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin
+/home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/packages/flutter_local_notifications_web/web/notifications_service_worker.js
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/packages/country_flags/res/si/nu.si
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/packages/country_flags/res/si/mr.si
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/packages/country_flags/res/si/ac.si
@@ -280,6 +281,9 @@
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/translations/en.json
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/translations/hi.json
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/translations/tn.json
+/home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/docs/readme.md
+/home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/docs/license.md
+/home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/assets/docs/whats_new.md
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/shaders/stretch_effect.frag
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/shaders/ink_sparkle.frag
 /home/drew/Documents/projects/linux_gui_project/drews_typing_speed_test/build/linux/x64/debug/bundle/data/flutter_assets/FontManifest.json

@@ -11,6 +11,7 @@ import '../../app/app.dart';
 import '../../app/theme/app_theme.dart';
 import '../../core/constants/app_constants.dart';
 import '../../core/services/typing_engine.dart';
+import '../../core/services/local_notification_service.dart';
 import '../../shared/widgets/ui.dart';
 import '../results/results_screen.dart';
 
@@ -256,6 +257,9 @@ if (scores.isNotEmpty) {
     if (finished) return;
 
     ticker?.cancel();
+    if (mode == 'Time' && remaining <= 0) {
+      await LocalNotificationService.instance.showTimeUp();
+    }
 
     final elapsed = mode == 'Time'
         ? seconds - remaining

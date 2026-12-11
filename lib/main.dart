@@ -3,10 +3,12 @@ import 'package:window_manager/window_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'app/app.dart';
 import 'core/localization/app_localizations.dart';
+import 'core/services/local_notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await EasyLocalization.ensureInitialized();
+  await LocalNotificationService.instance.initialize();
 
   // Configure the native desktop window before Flutter starts rendering.
   await windowManager.ensureInitialized();
